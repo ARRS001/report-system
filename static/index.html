@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>验货报告自动生成系统</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="header">
+  <h1>验货报告自动生成系统</h1>
+  <span style="font-size:13px;opacity:.8">ハート電機サービス ㈱</span>
+</div>
+<div class="nav">
+  <button class="active" data-page="inspections">验货记录</button>
+  <button data-page="inspectors">验货员管理</button>
+  <button data-page="reports">报告管理</button>
+  <button data-page="templates">模板管理</button>
+</div>
+<div class="container">
+  <!-- 验货记录页 -->
+  <div id="page-inspections" class="page active">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 style="margin:0">验货记录列表</h2>
+        <button class="btn btn-primary" onclick="openInspectionForm()">+ 新建验货记录</button>
+      </div>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr>
+          <th>报告编号</th><th>验货日期</th><th>产品名</th><th>验货员</th><th>抽检数</th><th>状态</th><th>操作</th>
+        </tr></thead>
+        <tbody id="inspection-table-body"><tr><td colspan="7" class="loading">加载中...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 验货员管理页 -->
+  <div id="page-inspectors" class="page">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 style="margin:0">验货员列表</h2>
+        <button class="btn btn-primary" onclick="openInspectorForm()">+ 新建验货员</button>
+      </div>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>姓名</th><th>工号</th><th>电话</th><th>邮箱</th><th>操作</th></tr></thead>
+        <tbody id="inspector-table-body"><tr><td colspan="5" class="loading">加载中...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 报告管理页 -->
+  <div id="page-reports" class="page">
+    <div class="card"><h2 style="margin:0">生成的报告</h2></div>
+    <div class="card">
+      <table>
+        <thead><tr><th>报告编号</th><th>生成时间</th><th>产品名</th><th>验货员</th><th>操作</th></tr></thead>
+        <tbody id="report-table-body"><tr><td colspan="5" class="loading">加载中...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 模板管理页 -->
+  <div id="page-templates" class="page">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 style="margin:0">报告模板</h2>
+        <div style="display:flex;gap:8px">
+          <input type="file" id="template-upload-input" accept=".xlsx" style="display:none" onchange="uploadTemplate(this)">
+          <button class="btn btn-outline" onclick="document.getElementById('template-upload-input').click()">上传新模板</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>模板名称</th><th>产品品类</th><th>默认</th><th>操作</th></tr></thead>
+        <tbody id="template-table-body"><tr><td colspan="4" class="loading">加载中...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- 验货记录表单模态框 -->
+<div class="modal-overlay" id="inspection-modal">
+  <div class="modal">
+    <h3 id="inspection-form-title">新建验货记录</h3>
+    <form id="inspection-form">
+      <input type="hidden" id="insp-id">
+      <div class="section-title">基本信息</div>
+      <div class="form-row">
+        <div class="form-group"><label>报告编号</label><input id="insp-report_no"></div>
+        <div class="form-group"><label>验货日期</label><input type="date" id="insp-date"></div>
+        <div class="form-group"><label>地区</label><input id="insp-region"></div>
+        <div class="form-group"><label>制造商</label><input id="insp-manufacturer"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>验货员</label><select id="insp-inspector_id"></select></div>
+        <div class="form-group"><label>PO编号</label><input id="insp-po_no"></div>
+        <div class="form-group"><label>生产LOT</label><input id="insp-lot"></div>
+        <div class="form-group"><label>产品品类</label><select id="insp-category"><option>冰箱</option><option>洗衣机</option><option>其他</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>商品番号</label><input id="insp-product_code"></div>
+        <div class="form-group"><label>商品名</label><input id="insp-product_name"></div>
+        <div class="form-group"><label>订单数量</label><input type="number" id="insp-order_qty"></div>
+        <div class="form-group"><label>完成数</label><input type="number" id="insp-completed_qty"></div>
+        <div class="form-group"><label>抽检数</label><input type="number" id="insp-sample_qty"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>CR AQL</label><input id="insp-cr" value="0" style="width:80px"></div>
+        <div class="form-group"><label>MA AQL</label><input id="insp-ma" value="1.0" style="width:80px"></div>
+        <div class="form-group"><label>MI AQL</label><input id="insp-mi" value="2.5" style="width:80px"></div>
+      </div>
+
+      <div class="section-title">检验项目 <button type="button" class="btn btn-outline btn-sm" onclick="addItemRow()">+ 添加</button></div>
+      <div id="items-container"></div>
+
+      <div class="section-title">重要部品确认 <button type="button" class="btn btn-outline btn-sm" onclick="addPartRow()">+ 添加</button></div>
+      <div id="parts-container"></div>
+
+      <div class="section-title">温度测量记录 <button type="button" class="btn btn-outline btn-sm" onclick="addTempRow()">+ 添加</button></div>
+      <div id="temps-container"></div>
+
+      <div style="margin-top:16px;display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="btn btn-outline" onclick="closeInspectionForm()">取消</button>
+        <button type="submit" class="btn btn-primary">保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

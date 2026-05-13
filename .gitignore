@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+report_system.db
+outputs/*.xlsx
+outputs/*.xls
+*.json
+reports_summary.txt
+static/uploads/*
+!static/uploads/.gitkeep

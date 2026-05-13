@@ -1,0 +1,56 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif; background: #f0f2f5; color: #333; }
+.header { background: #1a73e8; color: #fff; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+.header h1 { font-size: 20px; }
+.nav { display: flex; gap: 4px; background: #fff; padding: 0 24px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.nav button { padding: 12px 20px; border: none; background: none; cursor: pointer; font-size: 14px; border-bottom: 2px solid transparent; color: #666; }
+.nav button:hover { color: #1a73e8; }
+.nav button.active { color: #1a73e8; border-bottom-color: #1a73e8; font-weight: 600; }
+.container { max-width: 1200px; margin: 24px auto; padding: 0 24px; }
+.page { display: none; }
+.page.active { display: block; }
+.card { background: #fff; border-radius: 8px; padding: 24px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.card h2 { font-size: 16px; margin-bottom: 16px; color: #1a73e8; }
+.form-row { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.form-group { display: flex; flex-direction: column; min-width: 160px; flex: 1; }
+.form-group label { font-size: 12px; color: #666; margin-bottom: 4px; font-weight: 600; }
+.form-group input, .form-group select, .form-group textarea { padding: 8px 10px; border: 1px solid #d0d0d0; border-radius: 4px; font-size: 13px; }
+.form-group textarea { min-height: 60px; resize: vertical; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #1a73e8; box-shadow: 0 0 0 2px rgba(26,115,232,.15); }
+.btn { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: 600; }
+.btn-primary { background: #1a73e8; color: #fff; }
+.btn-primary:hover { background: #1557b0; }
+.btn-success { background: #0d904f; color: #fff; }
+.btn-success:hover { background: #0a6e3d; }
+.btn-danger { background: #d93025; color: #fff; }
+.btn-danger:hover { background: #a50e0e; }
+.btn-outline { background: #fff; color: #1a73e8; border: 1px solid #1a73e8; }
+.btn-outline:hover { background: #e8f0fe; }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+table th { background: #f8f9fa; padding: 10px; text-align: left; border-bottom: 2px solid #e0e0e0; font-weight: 600; }
+table td { padding: 10px; border-bottom: 1px solid #e8e8e8; }
+table tr:hover { background: #f5f8ff; }
+.inline-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+.badge-ok { background: #e6f4ea; color: #0d904f; }
+.badge-ng { background: #fce8e6; color: #d93025; }
+.badge-draft { background: #fff3cd; color: #856404; }
+.badge-done { background: #e6f4ea; color: #0d904f; }
+.photo-preview { width: 80px; height: 60px; object-fit: cover; border-radius: 4px; border: 1px solid #e0e0e0; cursor: pointer; }
+.photo-preview:hover { border-color: #1a73e8; }
+.alert { padding: 12px 16px; border-radius: 4px; margin-bottom: 12px; font-size: 13px; }
+.alert-success { background: #e6f4ea; color: #0d904f; border: 1px solid #a8dab5; }
+.alert-error { background: #fce8e6; color: #d93025; border: 1px solid #f5c6c0; }
+.modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.4); z-index: 1000; align-items: center; justify-content: center; }
+.modal-overlay.active { display: flex; }
+.modal { background: #fff; border-radius: 8px; padding: 24px; max-width: 800px; width: 90%; max-height: 80vh; overflow-y: auto; }
+.modal h3 { margin-bottom: 16px; }
+.item-row { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; padding: 8px; background: #fafafa; border-radius: 4px; }
+.item-row .form-group { min-width: 100px; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.section-title { font-size: 14px; font-weight: 600; margin: 16px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #e0e0e0; }
+.photo-upload-area { border: 2px dashed #d0d0d0; border-radius: 8px; padding: 24px; text-align: center; cursor: pointer; }
+.photo-upload-area:hover { border-color: #1a73e8; background: #f5f8ff; }
+.loading { text-align: center; padding: 40px; color: #999; }
